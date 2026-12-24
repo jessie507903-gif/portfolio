@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Jessie's</title>
+  <!-- 後備優雅古典襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= 首頁：散落五幅名畫 ================= -->
+  <section id="home-view" class="home-view">
+    <div class="hero-center">
+      <h1 class="main-title">Portfolio</h1>
+      <p class="sub-title">Jessie's Exhibition</p>
+      <button type="button" class="about-trigger" onclick="openAbout()">About me</button>
+      <p class="gallery-hint">Click a frame to enter the exhibition</p>
+    </div>
+
+    <!-- 1. 水彩 -->
+    <div class="painting-item p-watercolor" onclick="openGallery('watercolor')">
+      <div class="gold-frame">
+        <img src="Image/19.avatar.jpeg" alt="Watercolor">
+      </div>
+      <span class="painting-label">Watercolor</span>
+    </div>
+
+    <!-- 2. 其他手繪 -->
+    <div class="painting-item p-handdrawn" onclick="openGallery('handdrawn')">
+      <div class="gold-frame">
+        <img src="Image/18.avatar.jpg" alt="Hand-drawn">
+      </div>
+      <span class="painting-label">Hand-drawn</span>
+    </div>
+
+    <!-- 3. 包裝 -->
+    <div class="painting-item p-packaging" onclick="openGallery('packaging')">
+      <div class="gold-frame">
+        <img src="Image/17.avatar.jpg" alt="Packaging">
+      </div>
+      <span class="painting-label">Packaging</span>
+    </div>
+
+    <!-- 4. 海報 -->
+    <div class="painting-item p-poster" onclick="openGallery('poster')">
+      <div class="gold-frame">
+        <img src="Image/15.avatar.jpg" alt="Poster">
+      </div>
+      <span class="painting-label">Poster</span>
+    </div>
+
+    <!-- 5. 電繪 -->
+    <div class="painting-item p-digital" onclick="openGallery('digital')">
+      <div class="gold-frame">
+        <img src="Image/16.avatar.jpg.webp" alt="Digital Art">
+      </div>
+      <span class="painting-label">Digital Art</span>
+    </div>
+
+    <!-- About Me 浮動卡片 -->
+    <div id="about-modal" class="about-modal hidden" onclick="handleAboutBackdrop(event)">
+      <div class="about-card">
+        <button type="button" class="about-close" onclick="closeAbout()">&times;</button>
+        
+        <div class="about-layout">
+          <!-- 左側：個人照片 -->
+          <div class="about-photo">
+            <img src="Image/25.avatar.JPG" alt="Jessie" onerror="handleImgError(this)">
+          </div>
+
+          <!-- 右側：文字與聯絡方式 -->
+          <div class="about-info">
+            <p class="about-eyebrow">Jessie's</p>
+            <h3>About Me</h3>
+            <p class="about-bio">
+              商業設計與視覺創作作品集，涵蓋插畫、手繪、包裝結構、平面海報與數位創作。
+            </p>
+            <div class="about-links">
+              <a href="mailto:jessie507903@gmail.com">Email</a>
+              <a href="https://www.instagram.com/hsilyn._/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 畫展內頁 ================= -->
+  <section id="gallery-view" class="gallery-view hidden">
+    <header class="gallery-header">
+      <button type="button" class="back-btn" onclick="goHome()">← Back to Home</button>
+      <div class="gallery-title-group">
+        <h2 id="gallery-title">Category</h2>
+        <p class="gallery-sub">Jessie's Exhibition</p>
+      </div>
+      <nav class="category-switcher" aria-label="快速切換分類">
+        <button type="button" class="cat-pill" data-cat="watercolor" onclick="openGallery('watercolor')">Watercolor</button>
+        <button type="button" class="cat-pill" data-cat="handdrawn" onclick="openGallery('handdrawn')">Hand-drawn</button>
+        <button type="button" class="cat-pill" data-cat="packaging" onclick="openGallery('packaging')">Packaging</button>
+        <button type="button" class="cat-pill" data-cat="poster" onclick="openGallery('poster')">Poster</button>
+        <button type="button" class="cat-pill" data-cat="digital" onclick="openGallery('digital')">Digital Art</button>
+      </nav>
+    </header>
+
+    <div id="exhibition-wall" class="exhibition-wall">
+      <!-- 作品會由下方腳本自動生成排列並依序淡入 -->
+    </div>
+  </section>
+
+  <!-- ================= 點擊放大燈箱 ================= -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="forceCloseLightbox()">&times;</span>
+    <button type="button" class="lightbox-nav lightbox-prev" onclick="prevLightbox(event)" aria-label="上一張">&#8249;</button>
+    <button type="button" class="lightbox-nav lightbox-next" onclick="nextLightbox(event)" aria-label="下一張">&#8250;</button>
+
+    <div class="lightbox-content">
+      <div class="gold-frame lightbox-frame">
+        <img id="lightbox-img" src="" alt="Enlarged Artwork" onerror="handleImgError(this)">
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <span id="lightbox-counter" class="lightbox-counter"></span>
+    </div>
+  </div>
+
+  <script>
+    const portfolioData = {
+      watercolor: {
+        title: "Watercolor",
+        items: [
+          { src: "Image/2.avatar.JPG", title: "food illustration", desc: "Watercolor on Paper" },
+          { src: "Image/21.avatar.JPG", title: "Shop illustration", desc: "Watercolor on Paper" },
+          { src: "Image/6.avatar.JPG", title: "Thumbelina", desc: "Watercolor on Paper" }
+        ]
+      },
+      handdrawn: {
+        title: "Hand-drawn",
+        items: [
+          { src: "Image/5.avatar.JPG", title: "Little Red Riding Hood", desc: "colored pencil drawing" },
+          { src: "Image/8.avatar.png", title: "Club profile picture", desc: "computer graphics" },
+          { src: "Image/7.avatar.JPG", title: "still life drawing", desc: "sketch" }
+        ]
+      },
+      packaging: {
+        title: "Packaging",
+        items: [
+          { src: "Image/10.avatar.JPG", title: "Tsaio", desc: "Packaging Design" },
+          { src: "Image/23.avatar.JPG", title: "i Fresh House", desc: "Packaging Design" },
+          { src: "Image/22.avatar.jpg", title: "Artisan Jar", desc: "Packaging Design" }
+        ]
+      },
+      poster: {
+        title: "Poster",
+        items: [
+          { src: "Image/9.avatar.jpg", title: "Electricity Poster Design", desc: "adobe illustrator" },
+          { src: "Image/24.avatar.jpg", title: "Baroque", desc: "adobe indesign" },
+          { src: "Image/13.avatar.jpg", title: "Sound & Color", desc: "adobe photoshop" }
+        ]
+      },
+      digital: {
+        title: "Digital Art",
+        items: [
+          { src: "Image/1.avatar.jpg", title: "self-portrait", desc: "Procreate Illustration" },
+          { src: "Image/11.avatar.png", title: "self-portrait２", desc: "Digital Painting" },
+          { src: "Image/12.avatar.jpg", title: "ad design", desc: "Photoshop Composite" }
+        ]
+      }
+    };
+
+    const homeView = document.getElementById('home-view');
+    const galleryView = document.getElementById('gallery-view');
+    const galleryTitle = document.getElementById('gallery-title');
+    const exhibitionWall = document.getElementById('exhibition-wall');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const aboutModal = document.getElementById('about-modal');
+
+    let currentGalleryItems = [];
+    let currentLightboxIndex = 0;
+
+    function handleImgError(imgEl) {
+      imgEl.onerror = null;
+      imgEl.style.display = 'none';
+      if (!imgEl.parentElement.querySelector('.img-fallback')) {
+        const tip = document.createElement('div');
+        tip.className = 'img-fallback';
+        tip.textContent = 'Preview unavailable (please export as JPG/PNG/WEBP)';
+        imgEl.parentElement.appendChild(tip);
+      }
+    }
+
+    function updateCategoryPills(activeCategory) {
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.cat === activeCategory);
+      });
+    }
+
+    function openGallery(category) {
+      const data = portfolioData[category];
+      if (!data) return;
+
+      galleryTitle.textContent = data.title;
+      updateCategoryPills(category);
+      exhibitionWall.innerHTML = '';
+
+      data.items.forEach((work, index) => {
+        const card = document.createElement('div');
+        card.className = 'artwork-card';
+        card.style.animationDelay = `${index * 0.14}s`;
+        card.innerHTML = `
+          <div class="gold-frame artwork-frame" onclick="openLightbox('${work.src}', '${work.title} — ${work.desc}')">
+            <img src="${work.src}" alt="${work.title}" onerror="handleImgError(this)">
+          </div>
+          <div class="artwork-plaque">
+            <h3>${work.title}</h3>
+            <p>${work.desc}</p>
+          </div>
+        `;
+        exhibitionWall.appendChild(card);
+      });
+
+      homeView.classList.add('hidden');
+      galleryView.classList.remove('hidden');
+      galleryView.style.animation = 'none';
+      void galleryView.offsetWidth;
+      galleryView.style.animation = '';
+
+      const backBtn = document.querySelector('.back-btn');
+      if (backBtn) {
+        backBtn.style.animation = 'none';
+        void backBtn.offsetWidth;
+        backBtn.style.animation = '';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      galleryView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+
+      homeView.style.animation = 'none';
+      void homeView.offsetWidth;
+      homeView.style.animation = '';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLightboxAt(index) {
+      if (!currentGalleryItems.length) return;
+      currentLightboxIndex = (index + currentGalleryItems.length) % currentGalleryItems.length;
+      const work = currentGalleryItems[currentLightboxIndex];
+
+      lightboxImg.style.display = '';
+      const oldFallback = lightboxImg.parentElement.querySelector('.img-fallback');
+      if (oldFallback) oldFallback.remove();
+
+      lightboxImg.src = work.src;
+      lightboxImg.alt = work.title;
+      lightboxCaption.textContent = `${work.title} — ${work.desc}`;
+      lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${currentGalleryItems.length}`;
+
+      const content = document.querySelector('.lightbox-content');
+      lightbox.style.animation = 'none';
+      void lightbox.offsetWidth;
+      lightbox.style.animation = '';
+
+      if (content) {
+        content.style.animation = 'none';
+        void content.offsetWidth;
+        content.style.animation = '';
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const activeCat = Object.keys(portfolioData).find(key =>
+        portfolioData[key].items.some(item => item.src === src)
+      );
+
+      if (activeCat) {
+        currentGalleryItems = portfolioData[activeCat].items;
+        currentLightboxIndex = currentGalleryItems.findIndex(item => item.src === src);
+      } else {
+        currentGalleryItems = [{ src, title: caption, desc: '' }];
+        currentLightboxIndex = 0;
+      }
+
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderLightboxAt(currentLightboxIndex);
+    }
+
+    function prevLightbox(e) {
+      if (e) e.stopPropagation();
+      renderLightboxAt(currentLightboxIndex - 1);
+    }
+
+    function nextLightbox(e) {
+      if (e) e.stopPropagation();
+      renderLightboxAt(currentLightboxIndex + 1);
+    }
+
+    function forceCloseLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox(e) {
+      if (e.target === lightbox) {
+        forceCloseLightbox();
+      }
+    }
+
+    function openAbout() {
+      aboutModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAbout() {
+      aboutModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleAboutBackdrop(e) {
+      if (e.target === aboutModal) {
+        closeAbout();
+      }
+    }
+
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+
+    lightbox.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.lightbox-nav') || e.target.closest('.lightbox-close')) return;
+      swipeStartX = e.clientX;
+      swipeStartY = e.clientY;
+    });
+
+    lightbox.addEventListener('pointerup', (e) => {
+      if (!swipeStartX && !swipeStartY) return;
+      const dx = e.clientX - swipeStartX;
+      const dy = e.clientY - swipeStartY;
+      swipeStartX = 0;
+      swipeStartY = 0;
+
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) nextLightbox();
+        else prevLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (aboutModal && !aboutModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeAbout();
+        return;
+      }
+      if (!lightbox.classList.contains('hidden')) {
+        if (e.key === 'Escape') forceCloseLightbox();
+        if (e.key === 'ArrowLeft') prevLightbox();
+        if (e.key === 'ArrowRight') nextLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

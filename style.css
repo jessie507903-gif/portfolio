@@ -1,0 +1,862 @@
+/* ================= 引入自訂字體 Brunizer Display ================= */
+@font-face {
+  font-family: 'Brunizer Display';
+  src: local('Brunizer Display'),
+       url('fonts/BrunizerDisplay.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ================= 基礎與油畫風背景 ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  color: #3d3326;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #f0e8da;
+  background-image: url('Image/14.avatar.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================= 巴洛克白金雕花畫框 ================= */
+.gold-frame {
+  position: relative;
+  padding: 28px 34px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  filter: drop-shadow(0 16px 22px rgba(55, 42, 24, 0.28));
+}
+
+.gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('Image/20.avatar.jpeg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gold-frame::before {
+  display: none;
+}
+
+.gold-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= 首頁中央標題與五幅名畫 ================= */
+.home-view {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: galleryFadeIn 0.95s ease-out forwards;
+}
+
+.hero-center {
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  transform: translateY(-88px);
+}
+
+.main-title {
+  font-family: 'Brunizer Display', 'Playfair Display', Georgia, serif;
+  font-size: clamp(4.2rem, 9.5vw, 8.2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  color: #3a3022;
+  text-shadow: 0 2px 20px rgba(255, 252, 245, 0.9);
+}
+
+.sub-title {
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-style: italic;
+  letter-spacing: 0.22em;
+  color: #6b583e;
+  margin-top: 8px;
+}
+
+/* About 按鈕（放在標題正下方） */
+.about-trigger {
+  pointer-events: auto;
+  display: inline-block;
+  margin-top: 18px;
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  letter-spacing: 0.16em;
+  color: #4b3d2b;
+  background: rgba(250, 245, 236, 0.82);
+  border: 1px solid rgba(179, 149, 98, 0.55);
+  padding: 6px 18px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.about-trigger:hover {
+  background: #b39562;
+  color: #fffaf0;
+  transform: translateY(-2px);
+}
+
+/* 散落五幅名畫 */
+.painting-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+}
+
+.painting-label {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #4b3d2b;
+  background: rgba(250, 245, 236, 0.78);
+  padding: 4px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(180, 150, 90, 0.35);
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+.painting-item:hover {
+  transform: translateY(-14px) scale(1.05);
+  z-index: 20;
+}
+
+.painting-item:hover .gold-frame,
+.artwork-frame:hover {
+  filter: drop-shadow(0 24px 32px rgba(55, 42, 24, 0.38));
+}
+
+.painting-item:hover .painting-label {
+  background: rgba(255, 250, 238, 0.96);
+  color: #8b6f3e;
+}
+
+/* 五幅名畫的散落位置與加大尺寸 */
+.p-watercolor {
+  top: 6%;
+  left: 4.5%;
+  transform: rotate(-2.5deg);
+}
+.p-watercolor .gold-frame {
+  width: 330px;
+  height: 245px;
+}
+
+.p-handdrawn {
+  top: 2.5%;
+  right: 4%;
+  transform: rotate(2deg);
+}
+.p-handdrawn .gold-frame {
+  width: 225px;
+  height: 285px;
+}
+
+.p-packaging {
+  bottom: 7%;
+  left: 5%;
+  transform: rotate(1.8deg);
+}
+.p-packaging .gold-frame {
+  width: 265px;
+  height: 325px;
+}
+
+.p-poster {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.2deg);
+}
+.p-poster .gold-frame {
+  width: 240px;
+  height: 315px;
+}
+
+.p-poster:hover {
+  transform: translateX(-50%) translateY(-14px) scale(1.05);
+}
+
+.p-digital {
+  bottom: 4.5%;
+  right: 4%;
+  transform: rotate(-2deg);
+}
+.p-digital .gold-frame {
+  width: 235px;
+  height: 295px;
+}
+
+/* ================= About 浮動卡片 ================= */
+.about-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 26, 18, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 950;
+  padding: 24px;
+  animation: lightboxFadeIn 0.3s ease forwards;
+}
+
+.about-card {
+  position: relative;
+  max-width: 680px;
+  width: 92%;
+  background: #faf5ec;
+  border: 1px solid rgba(179, 149, 98, 0.65);
+  padding: 32px;
+  text-align: left;
+  box-shadow: 0 20px 44px rgba(38, 28, 14, 0.28);
+  animation: lightboxZoomIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.about-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #6b583e;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.about-eyebrow {
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  color: #8a7353;
+}
+
+.about-card h3 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #3a3022;
+  margin-top: 4px;
+}
+
+.about-bio {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #524432;
+  margin-top: 14px;
+}
+
+.about-links {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.about-links a {
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: #4b3d2b;
+  border: 1px solid #b39562;
+  padding: 7px 18px;
+  border-radius: 22px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.about-links a:hover {
+  background: #b39562;
+  color: #fffaf0;
+}
+
+/* ================= About Me 雙欄（左圖右文） ================= */
+.about-layout {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-photo {
+  flex: 0 0 250px;
+  width: 250px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(179, 149, 98, 0.55);
+  padding: 8px;
+  background: rgba(255, 252, 245, 0.85);
+  box-shadow: 0 10px 24px rgba(55, 42, 24, 0.14);
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-info {
+  flex: 1;
+}
+
+/* ================= 畫展內頁 ================= */
+.gallery-view {
+  min-height: 100vh;
+  padding: 50px 6% 90px;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  animation: galleryFadeIn 0.85s ease-out forwards;
+}
+
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 65px;
+}
+
+.back-btn {
+  align-self: flex-start;
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: #4b3d2b;
+  background: rgba(250, 245, 236, 0.82);
+  border: 1px solid #b39562;
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: btnFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #b39562;
+  color: #fffaf0;
+  transform: translateX(-4px);
+}
+
+@keyframes btnFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-title-group {
+  text-align: center;
+}
+
+.gallery-title-group h2 {
+  font-family: 'Brunizer Display', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #3a3022;
+}
+
+.gallery-sub {
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  color: #7a664c;
+  margin-top: 6px;
+}
+
+.exhibition-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 55px 45px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.artwork-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 作品卡片自適應比例（不會裁掉橫圖或直圖） */
+.artwork-frame {
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  cursor: zoom-in;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.artwork-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(440px - 56px);
+  object-fit: contain;
+}
+
+.artwork-frame:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.artwork-plaque {
+  margin-top: 18px;
+  text-align: center;
+  background: rgba(250, 246, 238, 0.88);
+  border: 1px solid rgba(179, 149, 98, 0.45);
+  padding: 10px 22px;
+  min-width: 220px;
+  box-shadow: 0 4px 12px rgba(60, 45, 25, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.artwork-card:hover .artwork-plaque {
+  background: rgba(255, 251, 242, 0.96);
+  border-color: rgba(179, 149, 98, 0.8);
+}
+
+.artwork-plaque h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #3a3022;
+}
+
+.artwork-plaque p {
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: #705e45;
+  margin-top: 2px;
+}
+
+/* ================= 燈箱放大 ================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 26, 18, 0.88);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 24px;
+  animation: lightboxFadeIn 0.35s ease forwards;
+}
+
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  animation: lightboxZoomIn 0.6s ease-out forwards;
+}
+
+@keyframes lightboxFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightboxZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 36px;
+  font-size: 3rem;
+  color: #f3e2b3;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.15);
+  color: #ffffff;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(250, 245, 236, 0.14);
+  color: #f3e2b3;
+  border: 1px solid rgba(243, 226, 179, 0.35);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 1010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.lightbox-nav:hover {
+  background: rgba(243, 226, 179, 0.25);
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-prev { left: 28px; }
+.lightbox-next { right: 28px; }
+
+.lightbox-frame {
+  padding: 22px 26px;
+  width: 100%;
+  max-width: 380px;
+  max-height: 68vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  color: #f5ebd4;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ================= 首頁極淡導覽小字與分類列 ================= */
+.gallery-hint {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.16em;
+  color: rgba(92, 74, 50, 0.58);
+}
+
+.category-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cat-pill {
+  font-family: 'Brunizer Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  color: #4b3d2b;
+  background: rgba(250, 245, 236, 0.72);
+  border: 1px solid rgba(179, 149, 98, 0.45);
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  background: #b39562;
+  color: #fffaf0;
+  border-color: #b39562;
+}
+
+.lightbox-counter {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 235, 212, 0.72);
+}
+
+.img-fallback {
+  position: relative;
+  z-index: 2;
+  padding: 20px 14px;
+  font-size: 0.85rem;
+  color: #5c4a32;
+  background: rgba(250, 245, 236, 0.9);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ================= 首頁五幅畫漂浮呼吸感 ================= */
+@keyframes floatWatercolor {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+  50% { transform: rotate(-2.5deg) translateY(-18px); }
+}
+
+@keyframes floatHanddrawn {
+  0%, 100% { transform: rotate(2deg) translateY(0px); }
+  50% { transform: rotate(2deg) translateY(-18px); }
+}
+
+@keyframes floatPackaging {
+  0%, 100% { transform: rotate(1.8deg) translateY(0px); }
+  50% { transform: rotate(1.8deg) translateY(-18px); }
+}
+
+@keyframes floatPoster {
+  0%, 100% { transform: translateX(-50%) rotate(-1.2deg) translateY(0px); }
+  50% { transform: translateX(-50%) rotate(-1.2deg) translateY(-18px); }
+}
+
+@keyframes floatDigital {
+  0%, 100% { transform: rotate(-2deg) translateY(0px); }
+  50% { transform: rotate(-2deg) translateY(-18px); }
+}
+
+.p-watercolor {
+  animation: floatWatercolor 5.2s ease-in-out infinite;
+}
+
+.p-handdrawn {
+  animation: floatHanddrawn 6.0s ease-in-out 0.8s infinite;
+}
+
+.p-packaging {
+  animation: floatPackaging 5.6s ease-in-out 1.4s infinite;
+}
+
+.p-poster {
+  animation: floatPoster 6.4s ease-in-out 0.4s infinite;
+}
+
+.p-digital {
+  animation: floatDigital 5.8s ease-in-out 1.1s infinite;
+}
+
+.painting-item:hover {
+  animation-play-state: paused;
+  transform: translateY(-14px) scale(1.05);
+}
+
+.p-poster:hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) translateY(-14px) scale(1.05);
+}
+
+/* ================= 背景暖色暗角與紙感紋理 ================= */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 45%,
+    rgba(62, 46, 26, 0.14) 80%,
+    rgba(48, 34, 18, 0.28) 100%
+  );
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ================= 手機與平板自適應 ================= */
+@media (max-width: 900px) {
+  .home-view {
+    flex-direction: column;
+    padding: 70px 20px;
+    gap: 40px;
+    overflow-y: auto;
+  }
+
+  .hero-center {
+    transform: none;
+  }
+
+  .painting-item,
+  .p-poster,
+  .p-poster:hover {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    animation: none;
+  }
+
+  .painting-item:hover {
+    transform: translateY(-8px) scale(1.03);
+  }
+}
+
+@media (max-width: 700px) {
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  .lightbox-prev { left: 12px; }
+  .lightbox-next { right: 12px; }
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    max-width: 380px;
+    padding: 30px 24px 26px;
+    text-align: center;
+  }
+
+  .about-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-photo {
+    flex: none;
+    width: 220px;
+  }
+
+  .about-info .about-links {
+    justify-content: center;
+  }
+}
+
+/* ================= 全站圖片等比例不裁切設定 ================= */
+/* 1. 首頁五幅名畫等比例顯示 */
+.painting-item .gold-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.painting-item .gold-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 2. About Me 照片等比例不裁切 */
+.about-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* 3. 畫展內頁與燈箱確保皆為等比例 */
+.artwork-frame img,
+.lightbox-frame img {
+  object-fit: contain;
+}
+
+/* ================= 自訂展廳游標（金色十字羅盤） ================= */
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='7' fill='none' stroke='%238b6f3e' stroke-width='1.3'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23b39562'/%3E%3Cline x1='14' y1='2' x2='14' y2='7' stroke='%238b6f3e' stroke-width='1.3'/%3E%3Cline x1='14' y1='21' x2='14' y2='26' stroke='%238b6f3e' stroke-width='1.3'/%3E%3Cline x1='2' y1='14' x2='7' y2='14' stroke='%238b6f3e' stroke-width='1.3'/%3E%3Cline x1='21' y1='14' x2='26' y2='14' stroke='%238b6f3e' stroke-width='1.3'/%3E%3C/svg%3E") 14 14, auto;
+}
+
+/* 可點擊元素改為暖金圓點／放大鏡感 */
+a,
+button,
+.painting-item,
+.artwork-frame,
+.cat-pill,
+.lightbox-close,
+.lightbox-nav,
+.about-close {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='rgba(250,245,236,0.72)' stroke='%238b6f3e' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%238b6f3e'/%3E%3C/svg%3E") 16 16, pointer;
+}
